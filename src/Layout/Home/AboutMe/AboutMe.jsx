@@ -1,4 +1,4 @@
-import dp from "../../../assets/Abul Fozol Jumman.jpg";
+import dp from "../../../assets/ABUL FOZOL JUMMAN.webp";
 import html from "../../../assets/html5.png";
 import css from "../../../assets/css-3.png";
 import tailwind from "../../../assets/tailwind.png";
@@ -11,18 +11,19 @@ import mongoDB from "../../../assets/mongoDB.png";
 import js from "../../../assets/js.png";
 import react from "../../../assets/react.png";
 import bootstrap from "../../../assets/bootstrap.png";
-import { JackInTheBox } from "react-awesome-reveal";
+import { Reveal } from "@awesome-reveal/react";
+import { jackInTheBox } from "../../../components/revealKeyframes.js";
 import { FaFileDownload } from "react-icons/fa";
 import resume from "../../../assets/Abul Fozol Jumman - Resume - Full Stack Web Developer.pdf";
 
 const AboutMe = () => {
   return (
     <div className="text-white md:pb-16 py-12 px-5 md:px-[20%]" id="about">
-      <JackInTheBox>
+      <Reveal duration={1000} keyframes={jackInTheBox}>
         <h2 className="text-4xl font-bold text-center pb-8 text-white">
           About Me
         </h2>
-      </JackInTheBox>
+      </Reveal>
       <img
         src={dp}
         alt=""
@@ -47,11 +48,11 @@ const AboutMe = () => {
         </span>{" "}
         MY RESUME
       </a>
-      <JackInTheBox>
+      <Reveal duration={1000} keyframes={jackInTheBox}>
         <h2 className="text-4xl font-bold text-center pt-20 pb-10 text-white">
           My Skills
         </h2>
-      </JackInTheBox>
+      </Reveal>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-5 animate-pulse">
         <p className="flex items-center gap-5">
           <span>

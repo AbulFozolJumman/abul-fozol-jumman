@@ -1,4 +1,5 @@
-import { JackInTheBox } from "react-awesome-reveal";
+import { Reveal } from "@awesome-reveal/react";
+import { jackInTheBox } from "../../../components/revealKeyframes.js";
 import {
   FaFacebookSquare,
   FaGithubSquare,
@@ -13,11 +14,11 @@ const ContactMe = () => {
       id="contact"
       className="text-white text-center md:pb-16 pb-12 pt-8 px-5"
     >
-      <JackInTheBox>
+      <Reveal duration={1000} keyframes={jackInTheBox}>
         <h2 className="text-4xl font-bold text-center pb-8 text-white">
           Contact Me
         </h2>
-      </JackInTheBox>
+      </Reveal>
       <div>
         <div>
           <p className="flex items-center justify-center gap-2">

@@ -2,7 +2,7 @@ import AboutMe from "./AboutMe/AboutMe";
 import ContactMe from "./ContactMe/ContactMe";
 import Projects from "./Projects/Projects";
 
-import { Slide } from "react-awesome-reveal";
+import { Reveal } from "@awesome-reveal/react";
 import Navbar from "../Navbar/Navbar";
 import Hill1 from "../../assets/hill1.png";
 import Hill2 from "../../assets/hill2.png";
@@ -21,20 +21,23 @@ const Home = () => {
   const hill5Ref = useRef(null);
 
   useEffect(() => {
-    let text = textRef.current;
-    let leaf = leafRef.current;
-    let hill4 = hill4Ref.current;
-    let hill5 = hill5Ref.current;
+    const text = textRef.current;
+    const leaf = leafRef.current;
+    const hill4 = hill4Ref.current;
+    const hill5 = hill5Ref.current;
 
-    window.addEventListener("scroll", () => {
-      let value = window.scrollY;
+    function handleScroll() {
+      const value = window.scrollY;
 
       text.style.marginTop = value * 1.5 + "px";
       leaf.style.top = value * -1.5 + "px";
       leaf.style.left = value * 1.5 + "px";
       hill5.style.right = value * -1.5 + "px";
       hill4.style.left = value * -1.5 + "px";
-    });
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -79,16 +82,16 @@ const Home = () => {
           ref={leafRef}
         />
         <div className="absolute" ref={textRef}>
-          <Slide duration={1300}>
+          <Reveal duration={1300} from={{ x: "-100%" }}>
             <h1 className="text-[8vw] md:text-[6vw] md:text-[#fff] text-[#003329] font-bold text-center">
               ABUL FOZOL JUMMAN
             </h1>
-          </Slide>
-          <Slide direction={"right"} duration={1300}>
+          </Reveal>
+          <Reveal duration={1300} from={{ x: "100%" }}>
             <p className="md:text-[4vw] text-[6vw] md:text-[#fff] text-[#003329] font-bold text-center">
               Full Stack Web Developer
             </p>
-          </Slide>
+          </Reveal>
         </div>
         <img className="absolute bottom-0 w-full" src={Plant} alt="Plant" />
       </div>

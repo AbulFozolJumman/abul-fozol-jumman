@@ -1,5 +1,6 @@
-import { Fade, JackInTheBox } from "react-awesome-reveal";
-import { Link } from "react-router-dom";
+import { Reveal } from "@awesome-reveal/react";
+import { jackInTheBox } from "../../components/revealKeyframes.js";
+import { Link } from "react-router";
 import sportify from "../../assets/Sportify-Academy-Home.png";
 import toyVerse from "../../assets/Toy-Verse.png";
 import visuality from "../../assets/Visuality.png";
@@ -10,9 +11,9 @@ const AllProjects = () => {
     <div className="min-h-screen py-12 bg-[url('https://w0.peakpx.com/wallpaper/146/516/HD-wallpaper-black-texture-with-purple-neon-lines-black-abstract-background-purple-neon-lines-3d-black-background-3d-polygons-texture.jpg')]">
       <div className="max-w-[1440px] mx-auto">
         <div className="flex justify-between items-center px-5 pb-8">
-          <JackInTheBox>
+          <Reveal duration={1000} keyframes={jackInTheBox}>
             <h2 className="text-4xl font-bold text-white">All Projects</h2>
-          </JackInTheBox>
+          </Reveal>
 
           <div className="flex justify-center">
             <Link to="/" className="button">
@@ -21,7 +22,7 @@ const AllProjects = () => {
           </div>
         </div>
 
-        <Fade duration={4000}>
+        <Reveal duration={4000} from={{ opacity: 0 }}>
           <div className="px-5 grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
             {/* Visuality */}
             <div className="bg-slate-300 h-auto rounded-lg mb-5">
@@ -213,7 +214,7 @@ const AllProjects = () => {
               </div>
             </div>
           </div>
-        </Fade>
+        </Reveal>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
-import { Fade, JackInTheBox } from "react-awesome-reveal";
-import { Link } from "react-router-dom";
+import { Reveal } from "@awesome-reveal/react";
+import { jackInTheBox } from "../../../components/revealKeyframes.js";
+import { Link } from "react-router";
 import sportify from "../../../assets/Sportify-Academy-Home.png";
 import visuality from "../../../assets/Visuality.png";
 import event_360 from "../../../assets/Event-360.png";
@@ -10,12 +11,12 @@ const Projects = () => {
       id="projects"
       className="md:pb-16 md:pt-10 pb-12 max-w-[1440px] mx-auto"
     >
-      <JackInTheBox>
+      <Reveal duration={1000} keyframes={jackInTheBox}>
         <h2 className="text-4xl font-bold text-center pb-10 text-white">
           Top Projects
         </h2>
-      </JackInTheBox>
-      <Fade duration={4000}>
+      </Reveal>
+      <Reveal duration={4000} from={{ opacity: 0 }}>
         <div className="px-5 grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-5">
           <div className="bg-slate-300 h-auto rounded-lg mb-5">
             <div className="h-[300px] overflow-y-scroll">
@@ -124,7 +125,7 @@ const Projects = () => {
             </div>
           </div>
         </div>
-      </Fade>
+      </Reveal>
       <div className="flex justify-center pt-4">
         <Link to="/allProjects" className="button">
           See All Projects

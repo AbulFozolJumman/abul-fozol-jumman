@@ -1,4 +1,4 @@
-import { Slide } from "react-awesome-reveal";
+import { Reveal } from "@awesome-reveal/react";
 import Hill1 from "../../../assets/hill1.png"
 import Hill2 from "../../../assets/hill2.png"
 import Hill3 from "../../../assets/hill3.png"
@@ -47,12 +47,12 @@ const Banner = () => {
             <img className="absolute bottom-0 w-full" src={Tree} alt="Tree" />
             <img className="absolute top-0 right-0 w-full" src={Leaf} alt="Leaf" ref={leafRef} />
             <div>
-                <Slide duration={1300}>
+                <Reveal duration={1300} from={{ x: "-100%" }}>
                     <h1 className="text-[5em] text-[#fff] font-bold text-center" ref={text1Ref}>ABUL FOZOL JUMMAN</h1>
-                </Slide>
-                <Slide direction={"right"} duration={1300}>
+                </Reveal>
+                <Reveal duration={1300} from={{ x: "100%" }}>
                     <p className="text-[4em] text-[#fff] font-bold text-center" ref={text2Ref}>Full Stack Web Developer</p>
-                </Slide>
+                </Reveal>
             </div>
             <img className="absolute bottom-0 w-full" src={Plant} alt="Plant" />
         </div>
